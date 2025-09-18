@@ -1,0 +1,16 @@
+<div class="container mt-4">
+  <app-child [message]="childMessage"></app-child>
+    <h2>OUR product</h2>
+    <select title="Category" [(ngModel)]="selectedCategory" class="form-select mb-3">
+      <option value="">All category </option>
+      <option *ngFor="let cat of categories" [value]="cat">{{cat}}</option>
+    </select>
+    <div class="row">
+      <div class="col-md-4" *ngFor="let product of products | filterCategory:selectedCategory">
+        <app-product-card
+          [product]="product"
+          (buy)="onBuy($event)">
+        </app-product-card>
+      </div>
+    </div>
+  </div>

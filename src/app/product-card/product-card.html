@@ -1,0 +1,28 @@
+<div class="card h-100">
+
+  <div class="d-flex justify-content-between align-items-center p-2">
+    <span class="badge bg-primary fs-6">{{ product.price }} USD</span>
+    <span class="badge bg-secondary">{{ product.category }}</span>
+  </div>
+
+  <img [src]="product.image" class="card-img-top img-fluid" alt="{{product.name}}">
+
+  <div class="card-body d-flex flex-column">
+    <h5 class="card-title">{{ product.name }}</h5>
+
+    @if (product.quantity === 0) {
+      <p class="card-text text-danger">Out of stock</p>
+    } @else if (product.quantity === 1) {
+      <p class="card-text text-warning">Only 1 left</p>
+    } @else {
+      <p class="card-text text-success">Quantity: {{ product.quantity }}</p>
+    }
+
+    @if (product.quantity > 0) {
+      <div class="mt-auto">
+        <input type="number" class="form-control mb-2" [(ngModel)]="requestedQty" min="1">
+        <button class="btn btn-primary w-100" (click)="buyProduct()">Buy</button>
+      </div>
+    }
+  </div>
+</div>
